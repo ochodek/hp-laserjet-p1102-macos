@@ -68,6 +68,7 @@ Page placement is calibrated to the average of three A4 prints from one printer.
 * **Still seeing “Filter failed” or the compatibility warning?** Select **HP LaserJet P1102 Native**, not the old HP queue. Check that its model shows the native ARM64 driver.
 * **Printer missing or offline?** Check power, USB cable and adapter, and any macOS accessory-approval prompt. The driver cannot fix an absent USB connection.
 * **Paper error?** Load the tray and clear any paper obstruction before resuming the job.
+* **Bottom of a PDF cut off in Preview?** Select the paper size loaded in the printer, then choose **Scale to Fit** and **Print Entire Image**. With A4 selected, all five pages of a test document printed in full on a P1102 before the 1.7.3 update.
 * **Unexpected placement?** Compare several identical pages before adjusting margins; single-sheet differences can come from paper registration or measurement.
 
 [Open an issue](https://github.com/ochodek/hp-laserjet-p1102-macos/issues) with the exact printer model, macOS version, Mac chip, driver version, connection type, and error. Redact printer serial numbers, usernames, document names, and document contents from logs or photos.

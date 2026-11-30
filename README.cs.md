@@ -68,6 +68,7 @@ Poloha obrazu je kalibrovaná podle průměru tří stejných výtisků A4 na je
 * **Stále se zobrazuje „Filter failed“ nebo hlášení o nekompatibilitě?** Vyberte **HP LaserJet P1102 Native**, nikoli původní frontu HP. V modelu fronty má být uveden nativní ovladač ARM64.
 * **Tiskárna chybí nebo je offline?** Zkontrolujte napájení, USB kabel, adaptér a případnou žádost macOS o povolení příslušenství. Ovladač neopraví chybějící USB spojení.
 * **Chyba papíru?** Doplňte zásobník a před pokračováním zkontrolujte průchod papíru.
+* **Chybí při tisku PDF z Náhledu spodní část stránky?** Vyberte formát papíru vloženého v tiskárně. V části Náhled zvolte **Velikost podle okna** a **Tisknout celý obrázek** (anglicky **Scale to Fit** a **Print Entire Image**). Při volbě A4 se tak na P1102 vytisklo všech pět stran zkušebního dokumentu včetně spodních okrajů už před aktualizací na 1.7.3.
 * **Nesouměrné okraje?** Porovnejte několik stejných stránek. Rozdíly jednotlivých listů mohou souviset s podáváním papíru nebo měřením.
 
 Pro pomoc [založte issue](https://github.com/ochodek/hp-laserjet-p1102-macos/issues) s přesným modelem tiskárny, verzí macOS, čipem Macu, verzí ovladače, typem připojení a chybovým hlášením. Z logů a fotografií odstraňte sériová čísla tiskárny, uživatelská jména, názvy a obsah soukromých dokumentů.
