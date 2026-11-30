@@ -1,10 +1,10 @@
 # Changelog / Přehled vydání
 
-## 1.7.3 (unreleased)
+## 1.7.3, 2026-11-30
 
-Fit oversized full-sheet CUPS rasters to the declared printable area while preserving their aspect ratio. Previously, the calibrated placement could discard content at the edges. Input already sized for the printable area uses the existing calibration.
+Fit oversized full-sheet CUPS rasters to the calibrated PPD printable area while preserving their aspect ratio. Previously, the calibrated placement could discard content at the edges. Input already sized for the printable area uses the existing calibration. Grayscale reduction preserves area coverage and binary line art retains individual black marks. Add regressions for full-sheet A4 and US Legal, integer/fractional page headers, PWG-style A4 dimensions, edge marks, gray textures and inconsistent dimensions. Document Preview's A4, Portrait, Scale to Fit and Print Entire Image settings.
 
-Filtr přizpůsobí obraz celého listu tisknutelné ploše a zachová poměr stran. Oprava řeší případ, kdy při původním umístění přesahoval obsah za okraj. U běžného vstupu, který už odpovídá tisknutelné ploše, se používá dosavadní kalibrace.
+Filtr přizpůsobí obraz celého listu kalibrované tisknutelné ploše PPD a zachová poměr stran. Oprava řeší případ, kdy při původním umístění přesahoval obsah za okraj. U běžného vstupu, který už odpovídá tisknutelné ploše, se používá dosavadní kalibrace. Doplněné testy pokrývají všechny okraje, šedé textury, jednotlivé černé body a chybné rozměry vstupu. Návod uvádí ověřené nastavení Náhledu pro celý obrázek na A4 na výšku.
 
 ## 1.7.2, 2026-10-01
 
