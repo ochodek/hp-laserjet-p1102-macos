@@ -300,23 +300,87 @@ class DriverTests(unittest.TestCase):
     def test_empty_job_is_an_error_instead_of_a_blank_success(self):
         self.assertNotEqual(run_filter(b'').returncode, 0)
 
-    def test_maximum_page_and_extreme_shifts_keep_every_edge_mark_in_bounds(self):
-        raster = subprocess.check_output([str(ROOT/'build/raster_fixture'), '1', '3', 'maximum'])
-        for options, left, top in [('P1102ShiftX=-15 P1102ShiftY=-31', 0, 0),
-                                   ('P1102ShiftX=68 P1102ShiftY=0', 83, 31)]:
-            with self.subTest(options=options), tempfile.TemporaryDirectory() as directory:
-                result = run_filter(raster, options)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                path = Path(directory)/'job.zjs'
-                path.write_bytes(result.stdout)
-                subprocess.run([str(ROOT/'build/zjsdecode'), '-d', str(Path(directory)/'page'), str(path)],
-                    check=True, stdout=subprocess.DEVNULL)
-                width, height, pixels = read_image(next(Path(directory).glob('page-*.pgm')))
-                self.assertEqual((width, height), (5184, 8436))
-                for y in [top, top + 8399]:
-                    for x in [left, left + 5099]:
-                        self.assertEqual(pixels[y * width + x], 0)
-                self.assertEqual(pixels[height * width - 1], 3)
+    def test_complete_sheet_fits_printable_area_and_retains_single_dot_marks(self):
+        # Source inputs span the sheet. Compare corner and centre dots against
+        # the physical printable canvas, at both calibration-shift extremes.
+        for fixture, bits, color, source, area in [
+                ('sheet', 8, 0, (4961, 7015), (4688, 6746)),
+                ('sheet-pwg', 8, 3, (4960, 7015), (4688, 6746)),
+                ('sheet-legacy', 8, 3, (4961, 7015), (4688, 6746)),
+                ('sheet-oversize-box', 8, 3, (4892, 6950), (4688, 6746)),
+                ('maximum', 1, 0, (5100, 8400), (4829, 8129)),
+                ('maximum', 1, 3, (5100, 8400), (4829, 8129))]:
+            raster = subprocess.check_output([str(ROOT/'build/raster_fixture'),
+                str(bits), str(color), fixture])
+            ratio = min(aw / sw for aw, sw in zip(area, source))
+            fitted = tuple(int(d * ratio + 0.5) for d in source)
+            for sx, sy in [(-15, -31), (68, 0)]:
+                with self.subTest(fixture=fixture, color=color, sx=sx), tempfile.TemporaryDirectory() as d:
+                    result = run_filter(raster, f'P1102ShiftX={sx} P1102ShiftY={sy}')
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    path = Path(d) / 'job.zjs'
+                    path.write_bytes(result.stdout)
+                    decoded = subprocess.check_output([str(ROOT/'build/zjsdecode'), '-d',
+                        str(Path(d)/'page'), str(path)], text=True)
+                    width, height, pixels = read_image(next(Path(d).glob('page-*.pgm')))
+                    self.assertIn(f'ZJI_VIDEO_X, {area[0] + 83} ', decoded)
+                    self.assertEqual(height, (area[1] + 31 + 11) // 12 * 12)
+                    left = 15 + sx + (area[0] - fitted[0]) // 2
+                    top = 31 + sy + (area[1] - fitted[1]) // 2
+                    for y in (0, source[1] // 2, source[1] - 1):
+                        for x in (0, source[0] // 2, source[0] - 1):
+                            dest_y = top + y * fitted[1] // source[1]
+                            dest_x = left + x * fitted[0] // source[0]
+                            if bits == 1:
+                                self.assertEqual(pixels[dest_y * width + dest_x], 0)
+                            else:
+                                # A one-row hairline can straddle two fitted rows.
+                                segment = [pixels[yy * width + xx] for yy in (dest_y, dest_y + 1)
+                                           for xx in range(max(0, dest_x - 14), dest_x + 15)]
+                                self.assertLess(min(segment), 3)
+                    if bits == 8:
+                        # Both input polarities represent 128 ink in this patch.
+                        # A full 12x12 halftone tile has known exposure counts.
+                        x0 = left + (source[0] // 4 + 10) * fitted[0] // source[0]
+                        y0 = top + (source[1] // 4 + 10) * fitted[1] // source[1]
+                        counts = Counter(pixels[(y0 + y) * width + x0 + x]
+                                         for y in range(12) for x in range(12))
+                        with (ROOT/'tests/hp-tone-reference.csv').open() as ref:
+                            tone = next(row for row in csv.DictReader(ref) if row['input_ink'] == '128')
+                        self.assertEqual([counts[3 - n] for n in range(4)],
+                                         [int(tone[f'level_{n}']) for n in range(4)])
+                        # Compare a 50% checker with an independent footprint
+                        # integral and the driver's measured exposure thresholds.
+                        triples = re.findall(r'\{(\d+), (\d+), (\d+)\}',
+                                             (ROOT/'src/halftone.h').read_text())
+                        cx = (source[0] // 4 + 100) * fitted[0] // source[0]
+                        cy = (source[1] // 4 + 10) * fitted[1] // source[1]
+                        for dy in range(cy, cy + 48):
+                            for dx in range(cx, cx + 48):
+                                coverage = 0
+                                for yy in range(dy * source[1] // fitted[1],
+                                                ((dy + 1) * source[1] - 1) // fitted[1] + 1):
+                                    for xx in range(dx * source[0] // fitted[0],
+                                                    ((dx + 1) * source[0] - 1) // fitted[0] + 1):
+                                        if (xx + yy) % 2:
+                                            xw = min((dx + 1) * source[0], (xx + 1) * fitted[0]) - max(dx * source[0], xx * fitted[0])
+                                            yw = min((dy + 1) * source[1], (yy + 1) * fitted[1]) - max(dy * source[1], yy * fitted[1])
+                                            coverage += xw * yw
+                                area_in = source[0] * source[1]
+                                ink = (coverage * 255 + area_in // 2) // area_in
+                                levels = triples[(dy % 12) * 12 + dx % 12]
+                                self.assertEqual(pixels[(top + dy) * width + left + dx],
+                                                 3 - sum(ink >= int(t) for t in levels))
+                    self.assertEqual(pixels[:top * width], b'\x03' * (top * width))
+                    self.assertEqual(pixels[(top + fitted[1]) * width:],
+                                     b'\x03' * ((height - top - fitted[1]) * width))
+
+    def test_inconsistent_oversize_raster_is_rejected_before_printer_output(self):
+        for fixture in ['sheet-partial', 'sheet-too-wide', 'sheet-spurious-box']:
+            raster = subprocess.check_output([str(ROOT/'build/raster_fixture'), '1', '3', fixture])
+            result = run_filter(raster)
+            self.assertEqual(result.returncode, 1, fixture)
+            self.assertEqual(result.stdout, b'', fixture)
 
     def test_untrusted_header_values_are_rejected_without_a_crash(self):
         import struct

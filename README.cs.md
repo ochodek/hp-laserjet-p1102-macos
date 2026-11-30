@@ -10,15 +10,17 @@ Projekt vznikl po aktualizaci macOS, kdy původní tisková fronta HP hlásila *
 
 **[Stáhnout instalátor](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest)** | [Instalace](#instalace) | [Kompatibilita](#kompatibilita-a-ověření) | [Nahlásit problém](https://github.com/ochodek/hp-laserjet-p1102-macos/issues)
 
-## Verze 1.7.2
+## Verze 1.7.3
 
-Verze 1.7.2 opravuje aktualizaci a odinstalaci na lokalizovaném macOS pomocí strukturovaných údajů CUPS a bezpečně zastaví změny při čekajících nativních úlohách nebo neověřitelné tiskové službě. Podrobnosti uvádí [vysvětlení a ověření opravy](docs/queue-validation.md#česky). Rastrový filtr a tiskový protokol se nemění. Fyzické postupy níže popisují verzi 1.7; uživatel navíc potvrdil jednu správně vytištěnou stránku s nainstalovanou verzí 1.7.1.
+Pokud CUPS předá obraz celého listu a ten přesahuje tisknutelnou plochu tiskárny, filtr ho rovnoměrně zmenší do kalibrované plochy PPD. Obraz, který už odpovídá tisknutelné ploše, si zachová kalibrovanou velikost a polohu. Zmenšení šedého obrazu zachovává plošné pokrytí, u jednobitové kresby zůstávají zachované i jednotlivé černé body. Instalátor a úplné odpovídající zdroje najdete ve [vydání 1.7.3](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/tag/v1.7.3).
+
+Kontroly aktualizace a odinstalace na lokalizovaném macOS zavedené ve verzi 1.7.2 zůstávají zachované. Podrobnosti uvádí [vysvětlení a ověření opravy](docs/queue-validation.md#česky). Fyzické postupy níže popisují verzi 1.7; uživatel navíc potvrdil jednu správně vytištěnou stránku s nainstalovanou verzí 1.7.1.
 
 Nativní nástroj pro toner a stav tiskárny, volby papíru a kvality, tichý režim, časovače a PDF nástroje pro brožury, vodoznaky a ruční duplex. [Přehled funkcí](FEATURES.cs.md) a [zpráva z kontroly kódu](REVIEW.md) uvádějí ověřené chování i jeho meze. Instalátor obsahuje české a anglické pokyny, licenci GPL, kontroly aktualizace a odinstalaci.
 
 ## Instalace
 
-1. V části [Releases](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest) stáhněte `HP-P1102-Native-1.7.2.pkg`. Nic nemusíte kompilovat.
+1. V části [Releases](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest) stáhněte `HP-P1102-Native-1.7.3.pkg`. Nic nemusíte kompilovat.
 2. Připojte zapnutou P1102 přes USB, případně funkční USB adaptér. Vložte papír A4.
 3. Otevřete balíček a dokončete instalaci. macOS vyžádá oprávnění správce.
 4. V tiskovém dialogu vyberte **HP LaserJet P1102 Native**. Pokud chcete, nastavte ji jako výchozí v **Nastavení systému, Tiskárny a skenery**.
@@ -64,6 +66,7 @@ Poloha obrazu je kalibrovaná podle průměru tří stejných výtisků A4 na je
 * **Stále se zobrazuje „Filter failed“ nebo hlášení o nekompatibilitě?** Vyberte **HP LaserJet P1102 Native**, nikoli původní frontu HP. V modelu fronty má být uveden nativní ovladač ARM64.
 * **Tiskárna chybí nebo je offline?** Zkontrolujte napájení, USB kabel, adaptér a případnou žádost macOS o povolení příslušenství. Ovladač neopraví chybějící USB spojení.
 * **Chyba papíru?** Doplňte zásobník a před pokračováním zkontrolujte průchod papíru.
+* **Chybí při tisku PDF z Náhledu spodní část stránky?** Vyberte formát papíru vloženého v tiskárně. V části Náhled zvolte **Velikost podle okna** a **Tisknout celý obrázek** (anglicky **Scale to Fit** a **Print Entire Image**). Při volbě **A4 na výšku (Portrait)** se tak na P1102 vytisklo všech pět stran zkušebního dokumentu včetně spodních okrajů už před aktualizací na 1.7.3. Stejné nastavení se používá pro porovnání vydání.
 * **Nesouměrné okraje?** Porovnejte několik stejných stránek. Rozdíly jednotlivých listů mohou souviset s podáváním papíru nebo měřením.
 
 Pro pomoc [založte issue](https://github.com/ochodek/hp-laserjet-p1102-macos/issues) s přesným modelem tiskárny, verzí macOS, čipem Macu, verzí ovladače, typem připojení a chybovým hlášením. Z logů a fotografií odstraňte sériová čísla tiskárny, uživatelská jména, názvy a obsah soukromých dokumentů.

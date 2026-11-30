@@ -127,3 +127,34 @@ installation, physical printing and destructive removal were not performed
 during this review. Concurrent administration/jobs can race the final snapshot;
 no atomicity or cross-macOS validation is claimed. See
 [the full cause, decisions and verification](docs/queue-validation.md).
+
+## 1.7.3: fit complete-sheet raster input
+
+Reviewed the changes from main through `a6d6a13c9ba1417c4e37ec8342d2b02fdc7d0412`
+in a clean Apple Silicon clone on macOS 27.2.1, with Apple clang 21 and Python
+3.9.6. Full-sheet input is reduced proportionally to the calibrated PPD area;
+already printable rasters keep their existing scale and placement. Review
+covered page-header consistency, bounded dimensions and allocations, integer
+overlap arithmetic, grayscale coverage, binary mark retention and placement
+at both calibration-shift extremes. No additional filter changes were needed.
+
+`./package.sh` passed 18 raster methods, device/PDF contracts, 39 queue/job
+checks, six real-libcups transport methods, twelve installer methods, seven
+removal methods and three source/icon methods. Package expansion verified the
+exact payload and corresponding sources, ARM64 executable signatures, file
+modes and matching component/application versions. `./tests/sanitize.sh`
+passed with ASan/UBSan and leak detection disabled. Clang Static Analyzer
+reported no diagnostics for the changed raster filter.
+
+The local upgrade to 1.7.3 passed receipt, application, runtime-byte, signature
+and queue checks; the default printer and quality selections were preserved.
+Physical acceptance used page 5 of the original, unmodified private PDF in
+Preview with A4, Portrait, Scale to Fit and Print Entire Image. The user
+confirmed the complete lower-page details without clipping. Pages 1 through 4
+were not reprinted at the user's request. All five pages had already printed
+with those settings on the earlier driver, which is the comparison baseline.
+Installation and user-confirmed paper results are also recorded in the
+[1.7.3 release notes](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/tag/v1.7.3).
+The private PDF, photographs and print captures are not distributed. Automated
+tests use synthetic input. This is an internal review by the coding agent,
+not independent certification or a claim of testing every macOS version.

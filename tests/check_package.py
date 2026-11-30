@@ -44,10 +44,12 @@ with tempfile.TemporaryDirectory() as tmp:
     info=ET.parse(component/'PackageInfo').getroot()
     assert info.attrib['relocatable']=='false' and info.attrib['install-location']=='/'
     distribution=ET.parse(expanded/'Distribution').getroot()
-    assert distribution.find("pkg-ref[@version]").attrib['version']==info.attrib['version']=='1.7.2'
+    assert distribution.find("pkg-ref[@version]").attrib['version']==info.attrib['version']=='1.7.3'
     assert len(info.find('relocate'))==0
     with (payload/'Applications/P1102 Utility.app/Contents/Info.plist').open('rb') as plist_file:
-        assert plistlib.load(plist_file)['CFBundleIconFile']=='P1102Utility.icns'
+        app_info=plistlib.load(plist_file)
+        assert app_info['CFBundleIconFile']=='P1102Utility.icns'
+        assert app_info['CFBundleVersion']==app_info['CFBundleShortVersionString']==info.attrib['version']
     subprocess.run(['codesign','--verify','--strict',str(payload/'Applications/P1102 Utility.app')],check=True)
     assert {p.name for p in (component/'Scripts').iterdir()}=={p.name for p in (root/'scripts').iterdir()}|{'p1102-queue-check'}
     guard=component/'Scripts/p1102-queue-check'

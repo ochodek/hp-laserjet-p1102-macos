@@ -10,15 +10,17 @@ The project started after a macOS upgrade left the legacy HP queue reporting **�
 
 **[Download the installer](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest)** | [Installation](#installation) | [Compatibility](#compatibility-and-validation) | [Report a problem](https://github.com/ochodek/hp-laserjet-p1102-macos/issues)
 
-## Version 1.7.2
+## Version 1.7.3
 
-Version 1.7.2 fixes upgrades and removal on localized macOS by querying structured CUPS attributes, and stops safely when the scheduler cannot be verified or native jobs are pending. See the [cause, implementation and verification](docs/queue-validation.md). The raster/protocol implementation is unchanged. Physical workflow results below describe 1.7; one page printed with the installed 1.7.1 was also confirmed by the user.
+When a full-sheet CUPS raster extends beyond the printer's printable area, the filter scales it down proportionally to fit the calibrated PPD area. A raster already sized for the printable area keeps its calibrated size and placement. Grayscale reduction preserves area coverage; binary line art retains individual black marks. The installer and complete corresponding source are included in [release 1.7.3](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/tag/v1.7.3).
+
+The localized-macOS upgrade and removal checks introduced in 1.7.2 remain in place. See the [cause, implementation and verification](docs/queue-validation.md). Physical workflow results below describe 1.7; one page printed with the installed 1.7.1 was also confirmed by the user.
 
 Native toner/status utility, paper and quality options, quiet/power settings, PDF booklets, watermarks and manual duplex. See the [feature comparison](FEATURES.md) and [review findings](REVIEW.md) for verified behavior and limits. The installer includes English/Czech guidance, GPL licence, upgrade checks and an explicit uninstaller.
 
 ## Installation
 
-1. Open [Releases](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest) and download `HP-P1102-Native-1.7.2.pkg`. No compilation is needed.
+1. Open [Releases](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest) and download `HP-P1102-Native-1.7.3.pkg`. No compilation is needed.
 2. Connect the powered-on P1102 by USB, directly or through a working adapter. Load A4 paper.
 3. Open the package and complete installation. macOS requires administrator authorization.
 4. Select **HP LaserJet P1102 Native** in the application's print dialog. Set it as your default in **System Settings, Printers & Scanners** if desired.
@@ -64,6 +66,7 @@ Page placement is calibrated to the average of three A4 prints from one printer.
 * **Still seeing “Filter failed” or the compatibility warning?** Select **HP LaserJet P1102 Native**, not the old HP queue. Check that its model shows the native ARM64 driver.
 * **Printer missing or offline?** Check power, USB cable and adapter, and any macOS accessory-approval prompt. The driver cannot fix an absent USB connection.
 * **Paper error?** Load the tray and clear any paper obstruction before resuming the job.
+* **Bottom of a PDF cut off in Preview?** Select the paper size loaded in the printer, then choose **Scale to Fit** and **Print Entire Image**. With **A4** and **Portrait** selected, all five pages of a test document printed in full on a P1102 before the 1.7.3 update. These are also the settings used for the release comparison.
 * **Unexpected placement?** Compare several identical pages before adjusting margins; single-sheet differences can come from paper registration or measurement.
 
 [Open an issue](https://github.com/ochodek/hp-laserjet-p1102-macos/issues) with the exact printer model, macOS version, Mac chip, driver version, connection type, and error. Redact printer serial numbers, usernames, document names, and document contents from logs or photos.
