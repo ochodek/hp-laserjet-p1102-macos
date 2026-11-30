@@ -10,7 +10,11 @@ The project started after a macOS upgrade left the legacy HP queue reporting **â
 
 **[Download the installer](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest)** | [Installation](#installation) | [Compatibility](#compatibility-and-validation) | [Report a problem](https://github.com/ochodek/hp-laserjet-p1102-macos/issues)
 
-## Version 1.7.2
+## Version 1.7.3 (source only)
+
+When a full-sheet CUPS raster extends beyond the printerâ€™s declared printable area, the filter scales it down proportionally so all four edges fit. A raster already sized for the printable area keeps its calibrated size and placement. A macOS package build and a physical test print are pending.
+
+## Published installer, version 1.7.2
 
 Version 1.7.2 fixes upgrades and removal on localized macOS by querying structured CUPS attributes, and stops safely when the scheduler cannot be verified or native jobs are pending. See the [cause, implementation and verification](docs/queue-validation.md). The raster/protocol implementation is unchanged. Physical workflow results below describe 1.7; one page printed with the installed 1.7.1 was also confirmed by the user.
 

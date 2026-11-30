@@ -10,7 +10,11 @@ Projekt vznikl po aktualizaci macOS, kdy původní tisková fronta HP hlásila *
 
 **[Stáhnout instalátor](https://github.com/ochodek/hp-laserjet-p1102-macos/releases/latest)** | [Instalace](#instalace) | [Kompatibilita](#kompatibilita-a-ověření) | [Nahlásit problém](https://github.com/ochodek/hp-laserjet-p1102-macos/issues)
 
-## Verze 1.7.2
+## Verze 1.7.3 ve zdrojovém kódu
+
+Pokud CUPS předá obraz celého listu a ten přesahuje tisknutelnou plochu tiskárny, filtr ho rovnoměrně zmenší, aby se do ní vešly všechny čtyři okraje. Obraz, který se do tisknutelné plochy už vejde, si zachová kalibrovanou velikost a polohu. Zbývá sestavit balíček na macOS a ověřit výsledek na tiskárně.
+
+## Zveřejněný instalátor verze 1.7.2
 
 Verze 1.7.2 opravuje aktualizaci a odinstalaci na lokalizovaném macOS pomocí strukturovaných údajů CUPS a bezpečně zastaví změny při čekajících nativních úlohách nebo neověřitelné tiskové službě. Podrobnosti uvádí [vysvětlení a ověření opravy](docs/queue-validation.md#česky). Rastrový filtr a tiskový protokol se nemění. Fyzické postupy níže popisují verzi 1.7; uživatel navíc potvrdil jednu správně vytištěnou stránku s nainstalovanou verzí 1.7.1.
 

@@ -1,5 +1,11 @@
 # Changelog / Přehled vydání
 
+## 1.7.3 (unreleased)
+
+Fit oversized full-sheet CUPS rasters to the declared printable area while preserving their aspect ratio. Previously, the calibrated placement could discard content at the edges. Input already sized for the printable area uses the existing calibration.
+
+Filtr přizpůsobí obraz celého listu tisknutelné ploše a zachová poměr stran. Oprava řeší případ, kdy při původním umístění přesahoval obsah za okraj. U běžného vstupu, který už odpovídá tisknutelné ploše, se používá dosavadní kalibrace.
+
 ## 1.7.2, 2026-10-01
 
 Fix localized-macOS upgrade and removal checks by reading typed IPP attributes from the local CUPS socket instead of matching English lpstat output. Share the native guard between packaged preflight/postinstall and the installed uninstaller. Explicitly reject unrelated queues/classes, pending jobs, missing metadata and scheduler/authentication/protocol errors; preserve existing queue settings and the default printer. Pin CUPS administration/discovery to the same local socket. Add parser, real-libcups transport, hook and package regressions. Reject job attributes in the wrong IPP group instead of treating the queue as idle. Raster/protocol code is unchanged. Details and validation limits: [queue validation](docs/queue-validation.md).

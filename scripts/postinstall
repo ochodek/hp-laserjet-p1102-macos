@@ -24,5 +24,5 @@ if [ -n "$uri" ]; then
     /usr/sbin/lpadmin -h /private/var/run/cupsd -p "$queue" -E -v "$uri" -P "$ppd" \
         -D 'HP LaserJet P1102 Native' -o printer-is-shared=false
 else
-    printf '%s\n' 'Driver installed. Automatic setup requires exactly one connected P1102. Add the intended printer in Printers & Scanners using HP LaserJet P1102 Native ARM64, 1.7.2.'
+    printf '%s\n' 'Driver installed. Automatic setup requires exactly one connected P1102. Add the intended printer in Printers & Scanners using HP LaserJet P1102 Native ARM64, 1.7.3.'
 fi

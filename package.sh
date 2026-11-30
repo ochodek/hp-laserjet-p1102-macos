@@ -23,13 +23,13 @@ install -m 644 ppd/HP-P1102-Native.ppd "$root/Library/Printers/PPDs/Contents/Res
 codesign --verify --strict "$root/Library/Printers/P1102Native/rastertop1102"
 codesign --verify --strict "$root/Applications/P1102 Utility.app"
 pkgbuild --root "$root" --identifier cz.marek.p1102-native \
-    --component-plist installer/components.plist --version 1.7.2 --ownership recommended --install-location / \
+    --component-plist installer/components.plist --version 1.7.3 --ownership recommended --install-location / \
     --scripts "$hooks" build/P1102-component.pkg
 ditto --norsrc --noextattr --noacl --noqtn installer/resources "$resources"
 cp LICENSE "$resources/License.txt"
 productbuild --distribution installer/Distribution.xml --package-path build \
-    --resources "$resources" dist/HP-P1102-Native-1.7.2.pkg
-cp build/Source.tar.gz dist/HP-P1102-Native-1.7.2-source.tar.gz
-(cd dist && shasum -a 256 HP-P1102-Native-1.7.2.pkg HP-P1102-Native-1.7.2-source.tar.gz > SHA256SUMS)
+    --resources "$resources" dist/HP-P1102-Native-1.7.3.pkg
+cp build/Source.tar.gz dist/HP-P1102-Native-1.7.3-source.tar.gz
+(cd dist && shasum -a 256 HP-P1102-Native-1.7.3.pkg HP-P1102-Native-1.7.3-source.tar.gz > SHA256SUMS)
 
-python3 tests/check_package.py dist/HP-P1102-Native-1.7.2.pkg
+python3 tests/check_package.py dist/HP-P1102-Native-1.7.3.pkg
